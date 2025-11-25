@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5MGTBLRYKD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-5MGTBLRYKD');
+  </script>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Nossos Equipamentos - Loca Exata</title>
+  <link href="style.css" rel="stylesheet" />
+  <link href="favicon.ico" rel="shortcut icon" type="image/x-icon" />
+  <meta name="google-site-verification" content="6RTInLPPNuH9XXKLvXfhydeefKuSDZAV3oGXxoVmPoE" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-text">
+            <a href="index.html"><img src="LocaExata.png" alt=""></a>
+          </div>
+          <div id="lado" class="logo-text-mobile">
+            <a href="index.html"><img src="LocaExata.png" alt=""></a>
+          </div>
+        </div>
+        <nav class="nav-desktop">
+          <a href="index.html#home">Início</a>
+          <a href="equipamentos.html">Equipamentos</a>
+          <a href="index.html#about">Sobre</a>
+          <a href="index.html#contact">Contato</a>
+        </nav>
+        <div class="header-cta">
+          <div class="phone-info">
+            <span class="phone-icon"></span>
+            <span class="phone-number"><a href="tel:3134525956">(31) 3452-5956</a></span>
+          </div>
+          <a class="btn btn-primary"
+            href="https://wa.me/5531983697519?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+            target="_blank">
+            <span class="btn-text-full">Solicitar Orçamento</span>
+            <span class="btn-text-short">Orçamento</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Equipamentos Section -->
+  <section class="equipment-section" style="margin-top:5rem;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nossos <span class="text-primary">Equipamentos</span></h2>
+        <p>Pesquise e encontre o equipamento ideal para sua obra.</p>
+
+        <input id="searchEquip" placeholder="Pesquisar equipamento..."
+          style="padding:0.75rem; width:100%; max-width:400px; border:1px solid var(--border); border-radius:var(--radius);"
+          type="text" />
+      </div>
+
+      <!-- GRID DE EQUIPAMENTOS -->
+      <div class="equipment-grid" id="equipList"></div>
+    </div>
+  </section>
+
+  <script>
+
+    // Recebe os produtos vindos do Apps Script (JSONP)
+    let todosProdutos = [];
+
+    function handleProdutos(produtos) {
+      todosProdutos = produtos;
+      renderizarLista(produtos);
+    }
+
+    // Renderiza a lista no grid
+    function renderizarLista(lista) {
+      const container = document.getElementById("equipList");
+      container.innerHTML = "";
+
+      lista.forEach(p => {
+        container.innerHTML += `
+      <div class="equipment-card">
+        <img src="${p.imagem}" alt="${p.nome}" width="100%" height="200px">
+
+        <h3>${p.nome}</h3>
+        <p>${p.categoria}</p>
+
+        <a class="btn btn-primary" href="${p.link}" target="_blank">
+          Solicitar Orçamento
+        </a>
+      </div>
+    `;
+      });
+    }
+
+    // Filtrar equipamentos pelo campo de pesquisa
+    document.getElementById("searchEquip").addEventListener("input", function () {
+      const termo = this.value.toLowerCase();
+
+      const filtrados = todosProdutos.filter(p =>
+        p.nome.toLowerCase().includes(termo) ||
+        p.categoria.toLowerCase().includes(termo)
+      );
+
+      renderizarLista(filtrados);
+    });
+
+    // Carregar produtos da planilha via JSONP
+    function carregarProdutos() {
+      const script = document.createElement("script");
+      script.src = "https://script.google.com/macros/s/AKfycbw3oF9rr77LfzHIlBngAbM9473r1TrDxRVi_dNofnlm0wI3ppN0ioUv4TORAKTIqLy6Ng/exec?callback=handleProdutos";
+      document.body.appendChild(script);
+    }
+
+    carregarProdutos();
+
+  </script>
+
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-company">
+
+          <p class="company-description">Há mais de 15 anos oferecendo soluções em locação de máquinas e equipamentos.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <nav class="footer-nav">
+            <a href="index.html#home">Início</a>
+            <a href="equipamentos.html">Equipamentos</a>
+            <a href="index.html#about">Sobre Nós</a>
+            <a href="index.html#contact">Contato</a>
+          </nav>
+        </div>
+        <div class="footer-contact">
+          <h4>Fale Conosco</h4>
+          <div class="contact-items">
+            <div class="contact-item"><span class="icon"></span>
+              <div>
+                <p><strong><a href="tel:3134525956" id="numero">(31) 3452-5956</a></strong></p>
+              </div>
+            </div>
+            <div class="contact-item"><span class="icon">️</span>
+              <div>
+                <p><strong><a
+                      href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=comercial03.locaexata@gmail.com"
+                      target="_blank">comercial03.locaexata@gmail.com</a></strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Esse sit foi feito por Matheus Moreira Diniz: (31) 97400-8610 <br> <a id="add" href="cadastro_de_novos_produtos.html">obrigado pela preferencia</a> </p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const searchInput = document.getElementById("searchEquip");
+    const equipList = document.getElementById("equipList").children;
+    searchInput.addEventListener("input", () => {
+      const term = searchInput.value.toLowerCase();
+      Array.from(equipList).forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(term) ? "block" : "none";
+      });
+    });
+  </script>
+
+  <div class="whatsapp-float">
+    <!-- Tooltip -->
+    <div class="whatsapp-tooltip">
+      Precisa de ajuda? Fale conosco!
+    </div>
+
+    <!-- Pulse rings -->
+    <div class="pulse-rings">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring" style="animation-delay: 0.5s;"></div>
+    </div>
+
+    <!-- Main button -->
+    <button class="whatsapp-button" onclick="openWhatsApp()" aria-label="Contato via WhatsApp">
+      <img src="whatsapp-logo-1.png" alt="" id="what">
+      <div class="hover-effect"></div>
+    </button>
+  </div>
+
+  <script>
+    function openWhatsApp() {
+      const phoneNumber = "5531973643613";
+      const message = "Olá! Vim pelo site e gostaria de mais informações.";
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Show button after 2 seconds
+    setTimeout(() => {
+      document.querySelector('.whatsapp-float').classList.add('visible');
+
+      // Show tooltip after button appears
+      setTimeout(() => {
+        document.querySelector('.whatsapp-tooltip').classList.add('show');
+
+        // Hide tooltip after 3 seconds
+        setTimeout(() => {
+          document.querySelector('.whatsapp-tooltip').classList.remove('show');
+        }, 3000);
+      }, 500);
+    }, 2000);
+  </script>
+</body>
+
+</html>
